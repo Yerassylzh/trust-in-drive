@@ -1,0 +1,204 @@
+/* src/App.css */
+
+/* 👇 CSS АНИМАЦИЯ МАШИНЫ 👇 */
+.road-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.css-car {
+  position: absolute;
+  bottom: 35%;
+  left: 0;
+  animation: drive 4s cubic-bezier(0.3, 0, 0.7, 1) forwards;
+}
+.car-body {
+  width: 140px;
+  height: 45px;
+  background: #16a34a;
+  border-radius: 25px 15px 8px 8px;
+  position: relative;
+}
+.car-top-body {
+  position: absolute;
+  top: -22px;
+  left: 30px;
+  width: 70px;
+  height: 22px;
+  background: #16a34a;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 10px;
+}
+.car-window {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 62px;
+  height: 18px;
+  background: #94a3b8;
+  border-radius: 10px;
+}
+.wheel {
+  position: absolute;
+  bottom: -10px;
+  width: 32px;
+  height: 32px;
+  background: #1e293b;
+  border-radius: 50%;
+  border: 3px solid #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin 0.4s linear infinite;
+}
+.wheel::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #cbd5e1;
+  border-radius: 50%;
+  border: 2px solid #94a3b8;
+}
+.front-wheel {
+  right: 15px;
+}
+.back-wheel {
+  left: 15px;
+}
+.car-shadow {
+  position: absolute;
+  bottom: -15px;
+  left: 5px;
+  width: 130px;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+.road {
+  position: absolute;
+  bottom: 30%;
+  width: 200%;
+  height: 3px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  animation: road 0.5s linear infinite;
+}
+.road .line {
+  width: 40px;
+  height: 3px;
+  background: #cbd5e1;
+  margin-right: 40px;
+  flex-shrink: 0;
+}
+@keyframes drive {
+  0% {
+    transform: translateX(-150px);
+  }
+  80% {
+    transform: translateX(calc(100% - 80px));
+  }
+  100% {
+    transform: translateX(calc(100% + 300px));
+  }
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes road {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+/* Эмо-эффекты */
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-6px);
+  }
+  40%,
+  60% {
+    transform: translateX(6px);
+  }
+}
+.shake {
+  animation: shake 0.6s ease-in-out;
+}
+
+@keyframes pulse-once {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pulse-once {
+  animation: pulse-once 0.6s ease forwards;
+}
+
+/*
+  Transition classes for React.
+  We will manually add/remove 'visible' class to trigger these.
+*/
+.transition-item {
+  transition: all 0.4s ease-out;
+}
+.fade-item.transition-item {
+  transition-property: opacity;
+}
+.slide-fade-item.transition-item {
+  transition-property: opacity, transform;
+}
+
+.transition-item.enter {
+  opacity: 0;
+}
+.slide-fade-item.enter {
+  transform: translateY(20px);
+}
+.transition-item.enter-active {
+  opacity: 1;
+}
+.slide-fade-item.enter-active {
+  transform: translateY(0);
+}
+
+.transition-item.exit {
+  opacity: 1;
+}
+.slide-fade-item.exit {
+  transform: translateY(0);
+}
+.transition-item.exit-active {
+  opacity: 0;
+}
+.slide-fade-item.exit-active {
+  transform: translateY(-20px);
+}
