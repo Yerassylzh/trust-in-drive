@@ -41,7 +41,7 @@ Before setting up the project, ensure you have the following installed:
 
 ```bash
 git clone <your-repository-url>
-cd Dec_4.0_full
+cd trust-in-drive
 ```
 
 ### Step 2: Backend Setup (AI Server)
@@ -104,6 +104,13 @@ cd Dec_4.0_full
 ```bash
 cd ai
 python start_server.py
+```
+
+**⚠️ Important:** Wait until you see the following messages before proceeding:
+
+```
+INFO:unified_server:Dirtiness model loaded successfully
+INFO:unified_server:Integrity model loaded successfully
 ```
 
 **Expected Output:**
